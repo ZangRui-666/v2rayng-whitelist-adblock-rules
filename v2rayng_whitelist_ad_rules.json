@@ -1,6 +1,6 @@
 [
   {
-    "remarks": "AdBlock - Domains (geosite + Bilibili ad/telemetry hosts)",
+    "remarks": "AdBlock - Domains (geosite + Bilibili/Dongqiudi ad/telemetry hosts)",
     "outboundTag": "block",
     "domain": [
       "geosite:category-ads-all",
@@ -8,7 +8,10 @@
       "domain:ad.bilibili.com",
       "domain:data.bilibili.com",
       "domain:dataflow.bilibili.com",
-      "domain:cm.track.biligame.bilibili.com"
+      "domain:cm.track.biligame.bilibili.com",
+      "domain:ap.dongqiudi.com",
+      "domain:sensors-log.dongqiudi.com",
+      "domain:stat.dongqiudi.com"
     ],
     "enabled": true
   },

@@ -6,6 +6,8 @@ const REPO_RAW =
   "https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/flclash";
 const UPSTREAM_AD_DOMAIN =
   "https://raw.githubusercontent.com/hi-vic-vic/Shadowrocket-ADBlock-Rules-Forever/release/dist/ad-domain.list";
+const AWAVENUE_AD_DOMAIN =
+  "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml";
 
 function detectProxyGroup(config) {
   const groups = config["proxy-groups"] || [];
@@ -35,6 +37,14 @@ function main(config) {
       format: "text",
       url: UPSTREAM_AD_DOMAIN,
       path: "./ruleset/sr-ad-domain.txt",
+      interval: 86400,
+    },
+    "awavenue-ads": {
+      type: "http",
+      behavior: "domain",
+      format: "yaml",
+      url: AWAVENUE_AD_DOMAIN,
+      path: "./ruleset/awavenue-ads.yaml",
       interval: 86400,
     },
     "sr-ad-ip": {
@@ -87,6 +97,7 @@ function main(config) {
     "DOMAIN-SUFFIX,dataflow.bilibili.com,REJECT",
     "DOMAIN-SUFFIX,cm.track.biligame.bilibili.com,REJECT",
     "RULE-SET,sr-ad-domain,REJECT",
+    "RULE-SET,awavenue-ads,REJECT",
     "RULE-SET,sr-ad-ip,REJECT,no-resolve",
 
     // 2. Manual Direct

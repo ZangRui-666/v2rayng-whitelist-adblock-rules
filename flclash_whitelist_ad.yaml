@@ -62,6 +62,14 @@ rule-providers:
     path: ./ruleset/sr-ad-domain.txt
     interval: 86400
 
+  awavenue-ads:
+    type: http
+    behavior: domain
+    format: yaml
+    url: "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.yaml"
+    path: ./ruleset/awavenue-ads.yaml
+    interval: 86400
+
   sr-ad-ip:
     type: http
     behavior: ipcidr
@@ -110,6 +118,7 @@ rules:
   - DOMAIN-SUFFIX,dataflow.bilibili.com,REJECT
   - DOMAIN-SUFFIX,cm.track.biligame.bilibili.com,REJECT
   - RULE-SET,sr-ad-domain,REJECT
+  - RULE-SET,awavenue-ads,REJECT
   - RULE-SET,sr-ad-ip,REJECT,no-resolve
 
   # 2. Manual Direct
