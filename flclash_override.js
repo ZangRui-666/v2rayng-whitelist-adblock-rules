@@ -80,7 +80,12 @@ function main(config) {
   });
 
   config.rules = [
-    // 1. AdBlock (blackmatrix7 Advertising + anti-AD)
+    // 1. AdBlock (blackmatrix7 Advertising + anti-AD + Bilibili ad/telemetry hosts)
+    "DOMAIN-SUFFIX,cm.bilibili.com,REJECT",
+    "DOMAIN-SUFFIX,ad.bilibili.com,REJECT",
+    "DOMAIN-SUFFIX,data.bilibili.com,REJECT",
+    "DOMAIN-SUFFIX,dataflow.bilibili.com,REJECT",
+    "DOMAIN-SUFFIX,cm.track.biligame.bilibili.com,REJECT",
     "RULE-SET,sr-ad-domain,REJECT",
     "RULE-SET,sr-ad-ip,REJECT,no-resolve",
 

@@ -102,9 +102,16 @@ def build_v2rayng_rules(parsed: dict[str, list[str]]) -> list[dict]:
 
     return [
         {
-            "remarks": "AdBlock - Domains (geosite equivalent of ad-domain.list)",
+            "remarks": "AdBlock - Domains (geosite + Bilibili ad/telemetry hosts)",
             "outboundTag": "block",
-            "domain": ["geosite:category-ads-all"],
+            "domain": [
+                "geosite:category-ads-all",
+                "domain:cm.bilibili.com",
+                "domain:ad.bilibili.com",
+                "domain:data.bilibili.com",
+                "domain:dataflow.bilibili.com",
+                "domain:cm.track.biligame.bilibili.com",
+            ],
             "enabled": True,
         },
         {
