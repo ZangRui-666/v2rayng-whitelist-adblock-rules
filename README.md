@@ -15,6 +15,8 @@ Raw script URL:
 https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/flclash_override.js
 ```
 
+<img src="qr/flclash_override.png" width="240" alt="FlClash Override Script QR Code">
+
 1. In **FlClash**, open **Tools → Script** (or **Profiles → `⋮` → Override → Script**).
 2. Add a new script and paste the contents of `flclash_override.js` (or import from the URL above).
 3. Enable the script for your active subscription profile.
@@ -27,6 +29,8 @@ Raw YAML URL:
 ```
 https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/flclash_whitelist_ad.yaml
 ```
+
+<img src="qr/flclash_whitelist_ad.png" width="240" alt="FlClash Standalone YAML QR Code">
 
 Download or copy `flclash_whitelist_ad.yaml`, replace `YOUR_SUBSCRIPTION_URL_HERE` under `proxy-providers` with your subscription URL, and import into FlClash.
 
