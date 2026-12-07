@@ -10,15 +10,18 @@ Synced daily via GitHub Actions.
 https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/v2rayng_whitelist_ad_rules.json
 ```
 
+<img src="qr/v2rayng_whitelist_ad_rules.png" width="240" alt="v2rayNG Whitelist + AdBlock Rules QR Code">
+
 ## How to Import in v2rayNG
 
-1. Copy the **Raw Ruleset URL** above to your phone's clipboard.
+1. Open **v2rayNG** → `☰` → **Settings** → **Routing settings**.
+2. Tap **`⋮`** (top-right) and choose either:
+   - **Import ruleset from QR code** → scan the QR code above, or
+   - **Import ruleset from clipboard** → after copying the Raw Ruleset URL above.
    - *(If `raw.githubusercontent.com` is blocked on your network, connect to a proxy node in v2rayNG first — v2rayNG falls back to your active proxy when downloading.)*
    - *(If you're on an older v2rayNG version that doesn't support URL import, open the Raw URL in your browser, select all, and copy the JSON text instead.)*
-2. Open **v2rayNG** → `☰` → **Settings** → **Routing settings**.
-3. Tap **`⋮`** (top-right) → **Import ruleset from clipboard**.
-4. Set **Domain strategy** to **`IPIfNonMatch`**.
-5. Reconnect the VPN.
+3. Set **Domain strategy** to **`IPIfNonMatch`**.
+4. Reconnect the VPN.
 
 ## Notes
 
