@@ -1,0 +1,27 @@
+# v2rayNG Whitelist + AdBlock Rules
+
+v2rayNG (Android) routing ruleset converted from [hi-vic-vic/Shadowrocket-ADBlock-Rules-Forever](https://github.com/hi-vic-vic/Shadowrocket-ADBlock-Rules-Forever) (`sr_top500_whitelist_ad.conf` + `dist/ad-rules.list`).
+
+Synced daily via GitHub Actions.
+
+## Raw Ruleset URL
+
+```
+https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/v2rayng_whitelist_ad_rules.json
+```
+
+## How to Import in v2rayNG
+
+1. Copy the **Raw Ruleset URL** above to your phone's clipboard.
+   - *(If `raw.githubusercontent.com` is blocked on your network, connect to a proxy node in v2rayNG first — v2rayNG falls back to your active proxy when downloading.)*
+   - *(If you're on an older v2rayNG version that doesn't support URL import, open the Raw URL in your browser, select all, and copy the JSON text instead.)*
+2. Open **v2rayNG** → `☰` → **Settings** → **Routing settings**.
+3. Tap **`⋮`** (top-right) → **Import ruleset from clipboard**.
+4. Set **Domain strategy** to **`IPIfNonMatch`**.
+5. Reconnect the VPN.
+
+## Notes
+
+- **Ad-block domains:** Upstream `dist/ad-domain.list` (~300k domains) is mapped to `geosite:category-ads-all`. For broader ad-blocking, replace `geosite.dat` under **Settings → Geo asset files** with [Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat).
+- **Ad-block IPs:** All `IP-CIDR` entries from `dist/ad-rules.list` are included directly as a `block` rule.
+- **Unsupported Shadowrocket features:** `URL-REGEX`, `[URL Rewrite]`, and `[MITM]` are omitted because Xray/v2rayNG does not perform HTTP MITM.
