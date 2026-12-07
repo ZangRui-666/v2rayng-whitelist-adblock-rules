@@ -26,12 +26,12 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet v2rayng_whitelist_ad_rules.json; then
+          if git diff --quiet v2rayng_whitelist_ad_rules.json flclash/; then
             echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add v2rayng_whitelist_ad_rules.json
-          git commit -m "Sync v2rayng_whitelist_ad_rules.json from upstream"
+          git add v2rayng_whitelist_ad_rules.json flclash/
+          git commit -m "Sync rules from upstream"
           git push

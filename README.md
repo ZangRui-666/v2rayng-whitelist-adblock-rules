@@ -1,10 +1,40 @@
-# v2rayNG Whitelist + AdBlock Rules
+# v2rayNG & FlClash Whitelist + AdBlock Rules
 
-v2rayNG (Android) routing ruleset converted from [hi-vic-vic/Shadowrocket-ADBlock-Rules-Forever](https://github.com/hi-vic-vic/Shadowrocket-ADBlock-Rules-Forever) (`sr_top500_whitelist_ad.conf` + `dist/ad-rules.list`).
+Android routing rulesets converted from [hi-vic-vic/Shadowrocket-ADBlock-Rules-Forever](https://github.com/hi-vic-vic/Shadowrocket-ADBlock-Rules-Forever) (`sr_top500_whitelist_ad.conf` + `dist/ad-rules.list` + `dist/ad-domain.list`).
 
 Synced daily via GitHub Actions.
 
-## Raw Ruleset URL
+---
+
+## FlClash (Mihomo / Clash Meta)
+
+### Option A: Override Script (Recommended — keeps your existing subscription nodes)
+
+Raw script URL:
+```
+https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/flclash_override.js
+```
+
+1. In **FlClash**, open **Tools → Script** (or **Profiles → `⋮` → Override → Script**).
+2. Add a new script and paste the contents of `flclash_override.js` (or import from the URL above).
+3. Enable the script for your active subscription profile.
+   - Automatically detects your subscription's main proxy group (`PROXY` / `Proxy` / `节点选择` / first `select` group).
+   - Pulls the full ~305k upstream `ad-domain.list` directly via `rule-providers` and auto-updates every 24 hours.
+
+### Option B: Standalone YAML Profile
+
+Raw YAML URL:
+```
+https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/flclash_whitelist_ad.yaml
+```
+
+Download or copy `flclash_whitelist_ad.yaml`, replace `YOUR_SUBSCRIPTION_URL_HERE` under `proxy-providers` with your subscription URL, and import into FlClash.
+
+---
+
+## v2rayNG
+
+### Raw Ruleset URL
 
 ```
 https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/v2rayng_whitelist_ad_rules.json

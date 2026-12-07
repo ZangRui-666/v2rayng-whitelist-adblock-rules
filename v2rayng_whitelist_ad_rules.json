@@ -838,7 +838,6 @@
       "domain:aiv-delivery.net",
       "domain:alexa.com",
       "domain:amaaozn.com",
-      "amazon",
       "domain:amazon-adsystem.com",
       "domain:amazon-fashions.com",
       "domain:amazon-jp-recruiting.com",
@@ -898,7 +897,6 @@
       "domain:associates-amazon.com",
       "domain:audible.com",
       "domain:avodmp4s3ww-a.akamaihd.net",
-      "aws",
       "domain:aws-iot-hackathon.com",
       "domain:awsautopilot.com",
       "domain:awsautoscaling.com",
@@ -992,7 +990,9 @@
       "domain:github.dev",
       "domain:mc-heads.net",
       "domain:apt.thebigboss.org",
-      "domain:repo.chariz.com"
+      "domain:repo.chariz.com",
+      "amazon",
+      "aws"
     ],
     "enabled": true
   },

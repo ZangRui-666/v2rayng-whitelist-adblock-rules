@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert hi-vic-vic/Shadowrocket-ADBlock-Rules-Forever whitelist rules to v2rayNG JSON."""
+"""Convert hi-vic-vic/Shadowrocket-ADBlock-Rules-Forever whitelist rules to v2rayNG & FlClash."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ def dedup_append(items: list[str], value: str) -> None:
         items.append(value)
 
 
-def convert(conf_text: str, ad_rules_text: str) -> list[dict]:
+def parse_upstream(conf_text: str, ad_rules_text: str) -> dict[str, list[str]]:
     ad_ips: list[str] = []
     seen_ips: set[str] = set()
     for raw in ad_rules_text.splitlines():
@@ -42,10 +42,11 @@ def convert(conf_text: str, ad_rules_text: str) -> list[dict]:
 
     in_rule = False
     section: str | None = None
-    manual_direct_domains: list[str] = []
-    manual_proxy_domains: list[str] = []
+    manual_direct_suffixes: list[str] = []
+    manual_proxy_suffixes: list[str] = []
+    manual_proxy_keywords: list[str] = []
     manual_proxy_ips: list[str] = []
-    top500_direct_domains: list[str] = []
+    top500_direct_suffixes: list[str] = []
 
     for raw in conf_text.splitlines():
         line = raw.strip()
@@ -73,19 +74,31 @@ def convert(conf_text: str, ad_rules_text: str) -> list[dict]:
 
         if section == "manual_direct" and policy == "direct":
             if rtype == "DOMAIN-SUFFIX":
-                dedup_append(manual_direct_domains, f"domain:{val}")
-            elif rtype == "DOMAIN-KEYWORD":
-                dedup_append(manual_direct_domains, val)
+                dedup_append(manual_direct_suffixes, val)
         elif section == "manual_proxy" and policy == "proxy":
             if rtype == "DOMAIN-SUFFIX":
-                dedup_append(manual_proxy_domains, f"domain:{val}")
+                dedup_append(manual_proxy_suffixes, val)
             elif rtype == "DOMAIN-KEYWORD":
-                dedup_append(manual_proxy_domains, val)
+                dedup_append(manual_proxy_keywords, val)
             elif rtype in ("IP-CIDR", "IP-CIDR6"):
                 dedup_append(manual_proxy_ips, val)
         elif section == "top500_direct" and policy == "direct":
             if rtype == "DOMAIN-SUFFIX" and val != "cn":
-                dedup_append(top500_direct_domains, f"domain:{val}")
+                dedup_append(top500_direct_suffixes, val)
+
+    return {
+        "ad_ips": ad_ips,
+        "manual_direct_suffixes": manual_direct_suffixes,
+        "manual_proxy_suffixes": manual_proxy_suffixes,
+        "manual_proxy_keywords": manual_proxy_keywords,
+        "manual_proxy_ips": manual_proxy_ips,
+        "top500_direct_suffixes": top500_direct_suffixes,
+    }
+
+
+def build_v2rayng_rules(parsed: dict[str, list[str]]) -> list[dict]:
+    manual_proxy_domains = [f"domain:{d}" for d in parsed["manual_proxy_suffixes"]]
+    manual_proxy_domains.extend(parsed["manual_proxy_keywords"])
 
     return [
         {
@@ -97,7 +110,7 @@ def convert(conf_text: str, ad_rules_text: str) -> list[dict]:
         {
             "remarks": "AdBlock - IPs (from dist/ad-rules.list)",
             "outboundTag": "block",
-            "ip": ad_ips,
+            "ip": parsed["ad_ips"],
             "enabled": True,
         },
         {
@@ -109,7 +122,7 @@ def convert(conf_text: str, ad_rules_text: str) -> list[dict]:
         {
             "remarks": "Direct - Manual Direct Domains",
             "outboundTag": "direct",
-            "domain": manual_direct_domains,
+            "domain": [f"domain:{d}" for d in parsed["manual_direct_suffixes"]],
             "enabled": True,
         },
         {
@@ -121,13 +134,13 @@ def convert(conf_text: str, ad_rules_text: str) -> list[dict]:
         {
             "remarks": "Proxy - Manual Proxy IPs (Telegram/WhatsApp/Google Voice)",
             "outboundTag": "proxy",
-            "ip": manual_proxy_ips,
+            "ip": parsed["manual_proxy_ips"],
             "enabled": True,
         },
         {
             "remarks": "Direct - Top500 Direct Domains",
             "outboundTag": "direct",
-            "domain": top500_direct_domains,
+            "domain": [f"domain:{d}" for d in parsed["top500_direct_suffixes"]],
             "enabled": True,
         },
         {
@@ -162,16 +175,47 @@ def convert(conf_text: str, ad_rules_text: str) -> list[dict]:
     ]
 
 
+def write_flclash_lists(repo_root: Path, parsed: dict[str, list[str]]) -> None:
+    flclash_dir = repo_root / "flclash"
+    flclash_dir.mkdir(parents=True, exist_ok=True)
+
+    (flclash_dir / "ad-ip.txt").write_text(
+        "\n".join(parsed["ad_ips"]) + "\n", encoding="utf-8"
+    )
+    (flclash_dir / "manual-direct.txt").write_text(
+        "\n".join(f"+.{d}" for d in parsed["manual_direct_suffixes"]) + "\n",
+        encoding="utf-8",
+    )
+    (flclash_dir / "manual-proxy-domain.txt").write_text(
+        "\n".join(f"+.{d}" for d in parsed["manual_proxy_suffixes"]) + "\n",
+        encoding="utf-8",
+    )
+    (flclash_dir / "manual-proxy-ip.txt").write_text(
+        "\n".join(parsed["manual_proxy_ips"]) + "\n", encoding="utf-8"
+    )
+    (flclash_dir / "top500-direct.txt").write_text(
+        "\n".join(f"+.{d}" for d in parsed["top500_direct_suffixes"]) + "\n",
+        encoding="utf-8",
+    )
+
+
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    out_path = repo_root / "v2rayng_whitelist_ad_rules.json"
-
     conf_text = fetch_text(CONF_URL)
     ad_rules_text = fetch_text(AD_RULES_URL)
-    rules = convert(conf_text, ad_rules_text)
+    parsed = parse_upstream(conf_text, ad_rules_text)
 
-    out_path.write_text(json.dumps(rules, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Wrote {out_path} ({len(rules)} rule groups, {out_path.stat().st_size} bytes)")
+    out_path = repo_root / "v2rayng_whitelist_ad_rules.json"
+    rules = build_v2rayng_rules(parsed)
+    out_path.write_text(
+        json.dumps(rules, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    write_flclash_lists(repo_root, parsed)
+
+    print(
+        f"Wrote {out_path} ({len(rules)} rule groups, {out_path.stat().st_size} bytes) "
+        f"and flclash/*.txt"
+    )
     return 0
 
 

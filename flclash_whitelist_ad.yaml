@@ -1,0 +1,131 @@
+# Standalone FlClash / Mihomo (Clash Meta) Whitelist + AdBlock Config
+# Replace YOUR_SUBSCRIPTION_URL_HERE under proxy-providers with your airport/node subscription URL.
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+
+proxy-providers:
+  my-nodes:
+    type: http
+    url: "YOUR_SUBSCRIPTION_URL_HERE"
+    path: ./proxies/my-nodes.yaml
+    interval: 3600
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    use:
+      - my-nodes
+    proxies:
+      - AUTO
+      - DIRECT
+
+  - name: AUTO
+    type: url-test
+    use:
+      - my-nodes
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+
+rule-providers:
+  sr-ad-domain:
+    type: http
+    behavior: domain
+    format: text
+    url: "https://raw.githubusercontent.com/hi-vic-vic/Shadowrocket-ADBlock-Rules-Forever/release/dist/ad-domain.list"
+    path: ./ruleset/sr-ad-domain.txt
+    interval: 86400
+
+  sr-ad-ip:
+    type: http
+    behavior: ipcidr
+    format: text
+    url: "https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/flclash/ad-ip.txt"
+    path: ./ruleset/sr-ad-ip.txt
+    interval: 86400
+
+  sr-manual-direct:
+    type: http
+    behavior: domain
+    format: text
+    url: "https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/flclash/manual-direct.txt"
+    path: ./ruleset/sr-manual-direct.txt
+    interval: 86400
+
+  sr-manual-proxy-domain:
+    type: http
+    behavior: domain
+    format: text
+    url: "https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/flclash/manual-proxy-domain.txt"
+    path: ./ruleset/sr-manual-proxy-domain.txt
+    interval: 86400
+
+  sr-manual-proxy-ip:
+    type: http
+    behavior: ipcidr
+    format: text
+    url: "https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/flclash/manual-proxy-ip.txt"
+    path: ./ruleset/sr-manual-proxy-ip.txt
+    interval: 86400
+
+  sr-top500-direct:
+    type: http
+    behavior: domain
+    format: text
+    url: "https://raw.githubusercontent.com/ZangRui-666/v2rayng-whitelist-adblock-rules/main/flclash/top500-direct.txt"
+    path: ./ruleset/sr-top500-direct.txt
+    interval: 86400
+
+rules:
+  # 1. AdBlock (blackmatrix7 Advertising + anti-AD)
+  - RULE-SET,sr-ad-domain,REJECT
+  - RULE-SET,sr-ad-ip,REJECT,no-resolve
+
+  # 2. Manual Direct
+  - RULE-SET,sr-manual-direct,DIRECT
+
+  # 3. Manual Proxy
+  - RULE-SET,sr-manual-proxy-domain,PROXY
+  - DOMAIN-KEYWORD,amazon,PROXY
+  - DOMAIN-KEYWORD,aws,PROXY
+  - RULE-SET,sr-manual-proxy-ip,PROXY,no-resolve
+
+  # 4. Top500 Direct
+  - RULE-SET,sr-top500-direct,DIRECT
+
+  # 5. Private / LAN & China Direct
+  - GEOIP,PRIVATE,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - DOMAIN-SUFFIX,internal,DIRECT
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOIP,CN,DIRECT
+
+  # 6. Whitelist fallback
+  - MATCH,PROXY
