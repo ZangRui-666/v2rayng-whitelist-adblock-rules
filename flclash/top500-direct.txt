@@ -30,7 +30,6 @@
 +.bing.com
 +.bitly.com
 +.blackberry.com
-+.blog.google
 +.booking.com
 +.boston.com
 +.britannica.com
@@ -85,7 +84,6 @@
 +.fastcompany.com
 +.fifa.com
 +.finance.yahoo.com
-+.forms.gle
 +.fortune.com
 +.foursquare.com
 +.foxnews.com
@@ -213,7 +211,6 @@
 +.sputniknews.com
 +.standard.co.uk
 +.statista.com
-+.storage.googleapis.com
 +.stores.jp
 +.surveymonkey.com
 +.target.com
@@ -228,7 +225,6 @@
 +.thoughtco.com
 +.tmz.com
 +.taobao.com
-+.tools.google.com
 +.tripadvisor.com
 +.trustpilot.com
 +.ubuntu.com
